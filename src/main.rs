@@ -1,19 +1,14 @@
+mod state;
 mod tiling;
 
 use crossterm::event::{self, Event, KeyCode, KeyModifiers};
-use ratatui::{
-  buffer::Buffer,
-  layout::Direction,
-  widgets::{Block, Borders, ListState, Widget},
-};
-use ratatui_hypertile::{
-  Hypertile, HypertileAction, HypertileWidget, MoveScope, PaneId, PaneSnapshot, Towards,
-};
+use ratatui::{layout::Direction, widgets::ListState};
+use ratatui_hypertile::{Hypertile, HypertileWidget};
 use std::{io, time::Duration};
 
 pub fn main() -> io::Result<()> {
   let mut terminal = ratatui::init();
-  let mut layout = Hypertile::new();
+  let mut hypertile = Hypertile::new();
   let mut list_state = ListState::default().with_selected(Some(0));
 
   loop {
@@ -21,7 +16,7 @@ pub fn main() -> io::Result<()> {
       frame.render_stateful_widget(
         HypertileWidget::new(|pane, buf| tiling::render_pane(pane, buf, &mut list_state)),
         frame.area(),
-        &mut layout,
+        &mut hypertile,
       );
     })?;
 
@@ -40,7 +35,8 @@ pub fn main() -> io::Result<()> {
         KeyCode::Char('q') => break,
         KeyCode::Up => list_state.select_previous(),
         KeyCode::Down => list_state.select_next(),
-        _ => todo!(),
+        KeyCode::Char('n') => tiling::split(&mut hypertile, Direction::Horizontal),
+        _ => {}
       }
     }
   }

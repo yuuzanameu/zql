@@ -1,10 +1,9 @@
-use crossterm::event::{self, Event, KeyCode, KeyModifiers};
 use ratatui::{
   buffer::Buffer,
   layout::Direction,
   style::{Color, Modifier, Style},
   symbols::border,
-  widgets::{Block, Borders, List, ListDirection, ListState, StatefulWidget, Widget},
+  widgets::{Block, Borders, List, ListState, StatefulWidget},
 };
 use ratatui_hypertile::{
   Hypertile, HypertileAction, HypertileWidget, MoveScope, PaneId, PaneSnapshot, Towards,
@@ -19,16 +18,18 @@ const COLORS: [Color; 6] = [
   Color::Red,
 ];
 
-pub fn split(layout: &mut Hypertile, dir: Direction) {
-  if let Ok(_id) = layout.split_focused(dir) {}
+pub fn split(hypertile: &mut Hypertile, dir: Direction) {
+  if let Ok(_pane_id) = hypertile.split_focused(dir) {
+    // focus(hypertile, dir, Towards::Start);
+  }
 }
 
-fn focus(layout: &mut Hypertile, direction: Direction, towards: Towards) {
-  layout.apply_action(HypertileAction::FocusDirection { direction, towards });
+fn focus(hypertile: &mut Hypertile, direction: Direction, towards: Towards) {
+  hypertile.apply_action(HypertileAction::FocusDirection { direction, towards });
 }
 
-fn move_pane(layout: &mut Hypertile, direction: Direction, towards: Towards) {
-  layout.apply_action(HypertileAction::MoveFocused {
+fn move_pane(hypertile: &mut Hypertile, direction: Direction, towards: Towards) {
+  hypertile.apply_action(HypertileAction::MoveFocused {
     direction,
     towards,
     scope: MoveScope::Window,
