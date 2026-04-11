@@ -1,3 +1,5 @@
+use crate::state::*;
+
 use ratatui::{
   buffer::Buffer,
   layout::Direction,
@@ -36,9 +38,17 @@ fn move_pane(hypertile: &mut Hypertile, direction: Direction, towards: Towards) 
   });
 }
 
-pub fn render_pane(pane: PaneSnapshot, buf: &mut Buffer, list_state: &mut ListState) {
+fn render_task(task: &Task) -> String {
+  format!("{:?}", *task)
+}
+
+pub fn render_pane(pane: PaneSnapshot, buf: &mut Buffer, app_state: &mut AppState) {
   let color = Color::Cyan;
-  let items = ["Item 1", "Item 2", "Item 3", "Item 4"];
+  let mut items: Vec<String> = vec![];
+
+  for task in &app_state.items {
+    items.push(render_task(task));
+  }
 
   let list = List::new(items)
     .style(Color::White)
@@ -57,5 +67,5 @@ pub fn render_pane(pane: PaneSnapshot, buf: &mut Buffer, list_state: &mut ListSt
 
   let list_with_border = list.block(block);
 
-  StatefulWidget::render(list_with_border, pane.rect, buf, list_state);
+  StatefulWidget::render(list_with_border, pane.rect, buf, &mut app_state.list_state);
 }
