@@ -1,7 +1,9 @@
 mod state;
 mod tiling;
+mod ui;
 
 use state::*;
+use ui::*;
 
 use crossterm::event::{self, Event, KeyCode, KeyModifiers};
 use ratatui::{layout::Direction, widgets::ListState};
@@ -27,7 +29,7 @@ pub async fn main() -> Result<(), Box<dyn std::error::Error>> {
   loop {
     terminal.draw(|frame| {
       frame.render_stateful_widget(
-        HypertileWidget::new(|pane, buf| tiling::render_pane(pane, buf, &mut app_state)),
+        HypertileWidget::new(|pane, buf| render_pane(pane, buf, &mut app_state)),
         frame.area(),
         &mut hypertile,
       );
