@@ -6,9 +6,10 @@ use state::*;
 use ui::*;
 
 use crossterm::event::{self, Event, KeyCode, KeyModifiers};
-use ratatui::{layout::Direction, widgets::ListState};
+use ratatui::{layout::Direction};
 use ratatui_hypertile::{Hypertile, HypertileWidget};
 use std::{io, time::Duration};
+use ratatui::widgets::TableState;
 
 use sqlx::sqlite::SqlitePool;
 
@@ -24,7 +25,9 @@ pub async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
   let mut terminal = ratatui::init();
   let mut hypertile = Hypertile::new();
-  let mut app_state = AppState {items: tasks, list_state: ListState::default().with_selected(Some(0))};
+  let mut table_state = TableState::default();
+  table_state.select_first();
+  let mut app_state = AppState {tasks, table_state};
 
   loop {
     terminal.draw(|frame| {
@@ -48,8 +51,8 @@ pub async fn main() -> Result<(), Box<dyn std::error::Error>> {
     if no_modifiers {
       match key.code {
         KeyCode::Char('q') => break,
-        KeyCode::Up => app_state.list_state.select_previous(),
-        KeyCode::Down => app_state.list_state.select_next(),
+        KeyCode::Up => app_state.table_state.select_previous(),
+        KeyCode::Down => app_state.table_state.select_next(),
         KeyCode::Char('n') => tiling::split(&mut hypertile, Direction::Horizontal),
         _ => {}
       }
