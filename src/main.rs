@@ -16,7 +16,7 @@ use sqlx::sqlite::SqlitePool;
 #[tokio::main]
 pub async fn main() -> Result<(), Box<dyn std::error::Error>> {
   color_eyre::install()?;
-  // crossterm::execute!(std::io::stderr(), crossterm::event::EnableMouseCapture)?;
+  crossterm::execute!(std::io::stderr(), crossterm::event::EnableMouseCapture)?;
 
   let db_url = "sqlite:///home/vladi/Tools/databases/todo.sqlite";
   let pool = SqlitePool::connect(db_url).await?;

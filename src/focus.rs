@@ -15,21 +15,21 @@ pub struct Region {
 
 #[derive(Default)]
 pub struct FocusRing {
-  pointer: usize,
+  pointer: Option<Screen>,
   regions: Vec<Region>,
 }
 
 impl FocusRing {
   pub fn new() -> Self {
     Self {
-      pointer: 0,
+      pointer: None,
       regions: Vec::new(),
     }
   }
 
   pub fn from(list: Vec<Region>) -> Self {
     Self {
-      pointer: 0,
+      pointer: None,
       regions: list,
     }
   }
@@ -39,13 +39,11 @@ impl FocusRing {
   }
 
   pub fn get_current(&self) -> Option<Screen> {
-    self.regions.get(self.pointer).map(|x| x.id)
+    self.pointer
   }
 
   pub fn set_current(&mut self, value: Screen) {
-    if let Some(idx) = self.regions.iter().position(|x| x.id == value) {
-      self.pointer = idx;
-    }
+    self.pointer = Some(value)
   }
 
   pub fn screen_at(&self, x: u16, y: u16) -> Option<Screen> {
